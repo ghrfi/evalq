@@ -27,6 +27,22 @@ func TestQueueOrdersByPriority(t *testing.T) {
 	}
 }
 
+func TestEqualPriorityKeepsOrder(t *testing.T) {
+	q := NewQueue()
+	first := q.Add("first.ini", 4)
+	second := q.Add("second.ini", 4)
+	if first.ID >= second.ID {
+		t.Fatalf("ids out of order: %s %s", first.ID, second.ID)
+	}
+	job, err := q.Pop()
+	if err != nil {
+		t.Fatalf("pop: %v", err)
+	}
+	if job.Cases != "first.ini" {
+		t.Fatalf("got %s, want first.ini", job.Cases)
+	}
+}
+
 func TestPriorityClamp(t *testing.T) {
 	q := NewQueue()
 	if job := q.Add("a.ini", 42); job.Priority != 9 {
