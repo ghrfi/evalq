@@ -18,6 +18,7 @@ crashed shell does not lose the backlog.
 - `run` on an empty queue exits non-zero; a short queue drains what it has.
 - State lives in `evalq-state.json` in the working directory by default.
 - Finished-job history is capped at 256 entries to keep the file small.
+- Jobs per hour is measured over that history window, not since the first job.
 
 ## Usage
 
@@ -31,6 +32,8 @@ crashed shell does not lose the backlog.
     job-0001 5     suites/chat.ini
     $ evalq run --limit 1
     job-0002 ran suites/guard.ini
+    $ evalq stats
+    queued=1 done=1 throughput=12.0 jobs/hour avg_wait=0.02s
 
 Build with `go build -o evalq .`. The source is at
 https://github.com/ghrfi/evalq if you want to poke at it.
